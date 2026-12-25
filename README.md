@@ -1,6 +1,6 @@
 # Prompt Injection Lab
 
-![An envelope with an order hidden inside](docs/cover.jpg)
+![An email hides an order. A person’s check stops it](docs/cover.jpg)
 
 **[Open the lab](https://chhavi-gg.github.io/prompt-injection-lab/)**
 
