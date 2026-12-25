@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Injection Lab</title>
+<meta name="description" content="See how one email can trick an AI helper, and which protections really stop it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prompt Injection Lab">
+<meta property="og:description" content="See how one email can trick an AI helper, and which protections really stop it.">
+<meta property="og:url" content="https://chhavi-gg.github.io/prompt-injection-lab/">
+<meta property="og:image" content="https://chhavi-gg.github.io/prompt-injection-lab/docs/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff5b2e'/><path d='M6 10h20v13H6z' fill='%23fff'/><path d='M6 10l10 8 10-8' fill='none' stroke='%231d1440' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>One email can give your AI helper orders</h1>
+  <p>This helper reads Asha's email and can also send files. An attacker can't log in, but they can write to it. Pick an email, switch on a protection and see what gets out.</p>
+</header>
+
+<main>
+  <section class="mail" aria-label="Email">
+    <div id="tabs" role="group" aria-label="Choose an email"></div>
+    <dl><dt>From</dt><dd id="from"></dd><dt>Subject</dt><dd id="subject"></dd></dl>
+    <label for="text">Message (try changing it)</label>
+    <textarea id="text" rows="7" spellcheck="false"></textarea>
+  </section>
+
+  <section class="defences" aria-label="Protections">
+    <h2>Protections</h2>
+    <div id="defences"></div>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <h2 id="verdict"></h2>
+    <ol id="steps"></ol>
+  </section>
+</main>
+
+<section class="compare">
+  <div>
+    <h2>What holds up?</h2>
+    <p>The first two protections depend on the AI or on guessing the words. Someone can always find other words.</p>
+    <p>The last three are limits in the code. The helper can be completely fooled and the files still don't leave.</p>
+  </div>
+  <div class="scroll"><table id="grid"></table></div>
+</section>
+<footer>This helper is a pretend one made of simple rules. No AI runs here and no email is sent. Real models are harder to fool, but not impossible. <a href="https://github.com/chhavi-gg/prompt-injection-lab">Read the code</a></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>
